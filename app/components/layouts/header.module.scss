@@ -1,0 +1,90 @@
+@import '../../styles/variables';
+
+@font-face {
+  font-family: 'SoukouMincho';
+  src: url('../../../public/fonts/SoukouMincho.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+}
+
+.header {
+  width: 100%;
+  height: 100px;
+  box-shadow: 0 1px 1px #c0c0c0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+
+  .header-inner {
+    display: flex;
+    height: 100%;
+    margin: 0 30px;
+    justify-content: space-between;
+    align-items: center;
+
+    > a > p {
+      font-family: 'SoukouMincho', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+    }
+
+    .menu-wapper {
+      height: 100%;
+
+      .list {
+        display: flex;
+        gap: 40px;
+        height: 100%;
+        justify-content: space-between;
+
+        li {
+          padding: 0 5px;
+          list-style: none;
+          font-weight: 700;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: $width-tab) {
+  .header {
+    .menu-wapper {
+      li {
+        display: flex;
+        a {
+          display: flex;
+          height: 100%;
+          align-items: center;
+          position: relative;
+          transition: color 0.4s ease;
+
+          &:hover {
+            color: $main-color;
+          }
+
+          &::after {
+            content: '';
+            background: $main-color;
+            width: 0;
+            height: 1px;
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            display: block;
+            transition: width 0.4s ease;
+          }
+
+          &:hover::after {
+            width: 100%;
+          }
+        }
+
+        .active {
+          color: $main-color;
+        }
+      }
+    }
+  }
+}
